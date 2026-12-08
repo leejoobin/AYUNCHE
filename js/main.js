@@ -1,26 +1,14 @@
-// 푸터 연도
-document.getElementById("year").textContent = new Date().getFullYear();
+// 1920px 기준 디자인을 현재 화면 폭에 맞게 비율 그대로 맞춤
+const DESIGN_W = 1920;
+const DESIGN_H = 18900;
+const viewport = document.getElementById("viewport");
+const canvas = document.getElementById("canvas");
 
-// 스크롤 시 헤더 배경
-const header = document.querySelector(".site-header");
-window.addEventListener("scroll", () => {
-  header.classList.toggle("scrolled", window.scrollY > 20);
-});
+function fit() {
+  const s = document.documentElement.clientWidth / DESIGN_W;
+  canvas.style.setProperty("--s", s);
+  viewport.style.height = DESIGN_H * s + "px";
+}
 
-// 스크롤 등장 애니메이션
-const revealTargets = document.querySelectorAll(".section, .card");
-revealTargets.forEach((el) => el.classList.add("reveal"));
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.15 }
-);
-
-revealTargets.forEach((el) => observer.observe(el));
+window.addEventListener("resize", fit);
+fit();
