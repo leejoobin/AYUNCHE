@@ -52,6 +52,9 @@
       letter-spacing: -0.02em;
     }
     .story-card .status-bar svg { width: 19cqw; height: auto; }
+    /* 메인 표지: 피그마 위치 그대로 로고 */
+    .hero { position: relative; }
+    main .hero-logo { position: absolute; left: 3.7635%; top: 3.0795%; width: 9.1918%; height: auto; }
     /* 기획 섹션: 기존 텍스트 섹션과 같은 무드 (Pretendard 16px, 대문자 제목, 가운데 정렬) */
     .info {
       position: relative; width: 100%; container-type: inline-size;
@@ -112,7 +115,10 @@
 </head>
 <body>
   <main>
-    <img src="images/01-hero.jpg" width="1920" height="1080" alt="à deux — 웨딩 커플 메인 비주얼" />
+    <div class="hero">
+      <img src="images/01-hero.jpg" width="1920" height="1080" alt="à deux — 웨딩 촬영 준비 중인 커플 메인 비주얼" />
+      <img class="hero-logo" src="images/logo-white.png" alt="à deux" />
+    </div>
     <img src="images/03-overview.png" width="1920" height="662" alt="Project Overview" loading="lazy" />
     <img src="images/02-billboard.jpg" width="1920" height="2400" alt="AYUNCHE — À DEUX WEDDING CARE 빌보드" loading="lazy" />
 
