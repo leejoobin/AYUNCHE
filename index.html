@@ -53,6 +53,10 @@
       letter-spacing: -0.02em;
     }
     .story-card .status-bar svg { width: 19cqw; height: auto; }
+    /* 서체 섹션 겹침: 아래 페이지는 화면 위에 고정, 위 페이지가 스크롤로 덮음 */
+    .type-stack { position: relative; }
+    main .type-under { position: sticky; top: 0; z-index: 0; }
+    main .type-over { position: relative; z-index: 1; box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.08); }
     .brandmark { position: relative; }
     .logo-motion {
       position: absolute;
@@ -82,8 +86,11 @@
     <img src="images/06-moodboard.jpg" width="1920" height="1920" alt="무드보드" loading="lazy" />
     <img src="images/07-visual-system.png" width="1920" height="658" alt="Visual System / Art Direction" loading="lazy" />
     <img src="images/08-color.png" width="1920" height="1642" alt="Color — White, Brown, Grey, Beige, Black" loading="lazy" />
-    <img src="images/09-pretendard.png" width="1920" height="1080" alt="Typography — Pretendard" loading="lazy" />
-    <img src="images/10-montserrat.png" width="1920" height="1080" alt="Typography — Montserrat" loading="lazy" />
+    <!-- 서체: 스크롤하면 Montserrat 페이지가 Pretendard 페이지 위로 올라와 겹쳐짐 -->
+    <div class="type-stack">
+      <img class="type-under" src="images/09-pretendard.png" width="1920" height="1080" alt="Typography — Pretendard" loading="lazy" />
+      <img class="type-over" src="images/10-montserrat.png" width="1920" height="1080" alt="Typography — Montserrat" loading="lazy" />
+    </div>
     <img src="images/11-application.jpg" width="1920" height="1321" alt="Application — 태그, 포토카드, 웨딩슈즈" loading="lazy" />
     <img src="images/12-instagram-post.jpg" width="1920" height="1865" alt="Instagram Post" loading="lazy" />
     <section class="story" aria-label="Instagram Story">
