@@ -57,6 +57,13 @@
     main .hero-logo { position: absolute; left: 3.7635%; top: 3.0795%; width: 9.1918%; height: auto; }
     /* 팝업스토어 공간 이미지 */
     .popup-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    /* 팝업 배치도 */
+    .plan-wrap { display: flex; align-items: flex-end; gap: calc(var(--u) * 120); margin-top: calc(var(--u) * 90); }
+    .legend { list-style: none; text-align: left; width: calc(var(--u) * 300); }
+    .legend li { display: flex; gap: calc(var(--u) * 28); font-weight: 500; line-height: 2.1; }
+    .legend li span { width: calc(var(--u) * 24); opacity: 0.6; }
+    .legend li.gap { margin-top: calc(var(--u) * 28); }
+    .plan { width: calc(var(--u) * 940); height: auto; color: #fff; overflow: visible; }
     /* 기획 섹션: 기존 텍스트 섹션과 같은 무드 (Pretendard 16px, 대문자 제목, 가운데 정렬) */
     .info {
       position: relative; width: 100%; container-type: inline-size;
@@ -204,6 +211,83 @@
         <img src="images/16-popup-3.jpg" width="1456" height="816" alt="팝업스토어 상담 존" loading="lazy" />
         <img src="images/16-popup-4.jpg" width="1456" height="816" alt="팝업스토어 라운지" loading="lazy" />
         <img src="images/16-popup-5.jpg" width="1456" height="816" alt="팝업스토어 포토 존" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- 팝업스토어 배치도 -->
+    <section class="info dark plan-sec">
+      <p class="label">Space Layout</p>
+      <div class="plan-wrap">
+        <ul class="legend">
+          <li><span>01</span>Consultation</li>
+          <li><span>02</span>Product Experience</li>
+          <li><span>03</span>Bridal Styling</li>
+          <li><span>04</span>Photo Zone</li>
+          <li><span>05</span>Lounge</li>
+          <li class="gap"><span>A</span>Wedding Kit</li>
+        </ul>
+        <svg class="plan" viewBox="0 0 1000 680" role="img" aria-label="À DEUX 팝업스토어 배치도">
+          <defs>
+            <marker id="arw" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 1 L8 5 L0 9" fill="none" stroke="currentColor" stroke-width="1.4" />
+            </marker>
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+            <!-- 외벽 + 입구 -->
+            <path d="M460 640 H60 V40 H940 V640 H540" stroke-width="3" />
+            <path d="M460 640 V662 M540 640 V662" stroke-width="3" />
+            <!-- 커튼 벽 (곡선) -->
+            <g stroke-width="1.6">
+              <path d="M60 330 C 200 330, 330 300, 345 40" />
+              <path d="M60 370 C 230 370, 340 420, 345 640" />
+              <path d="M940 330 C 800 330, 670 300, 655 40" />
+              <path d="M940 370 C 770 370, 660 420, 655 640" />
+            </g>
+            <!-- 01 상담: 원형 테이블 + 의자 2 -->
+            <g stroke-width="1.3">
+              <circle cx="190" cy="520" r="34" />
+              <rect x="112" y="504" width="32" height="32" rx="10" />
+              <rect x="236" y="504" width="32" height="32" rx="10" />
+            </g>
+            <!-- 02 제품 체험: 곡선 우드 테이블 -->
+            <path d="M420 310 H580 C 618 310, 618 372, 580 372 H520 C 505 372, 500 395, 480 395 C 440 395, 400 380, 400 345 C 400 322, 408 310, 420 310 Z" stroke-width="1.3" />
+            <!-- 03 스타일링: 거울 스테이션 2 + 의자 -->
+            <g stroke-width="1.3">
+              <rect x="95" y="52" width="74" height="16" />
+              <rect x="200" y="52" width="74" height="16" />
+              <circle cx="132" cy="112" r="17" />
+              <circle cx="237" cy="112" r="17" />
+            </g>
+            <!-- 04 포토존: 조명 + 거울 + 스툴 -->
+            <g stroke-width="1.3">
+              <circle cx="740" cy="150" r="12" />
+              <path d="M740 162 L722 196 M740 162 L758 196 M740 162 V196" />
+              <rect x="842" y="96" width="16" height="74" />
+              <rect x="790" y="200" width="30" height="22" rx="4" />
+            </g>
+            <!-- 05 라운지: 소파 2 + 사이드 테이블 + 조명 -->
+            <g stroke-width="1.3">
+              <rect x="752" y="500" width="54" height="46" rx="12" />
+              <rect x="852" y="500" width="54" height="46" rx="12" />
+              <circle cx="829" cy="523" r="12" />
+              <circle cx="880" cy="440" r="10" />
+            </g>
+            <!-- A 웨딩 키트 진열장 -->
+            <rect x="565" y="606" width="80" height="20" stroke-width="1.3" />
+            <!-- 동선: 입구 → 01 → 02 → 03 → 04 → 05 → A → 출구 -->
+            <path d="M485 632 C 480 560, 380 560, 330 500 C 300 460, 360 420, 400 400 C 380 330, 330 270, 300 230 C 380 140, 620 140, 700 230 C 700 320, 700 400, 720 450 C 730 520, 700 570, 655 590"
+              stroke-width="1.2" stroke-dasharray="4 6" opacity="0.55" marker-end="url(#arw)" />
+          </g>
+          <g fill="currentColor" font-size="20" font-weight="500" text-anchor="middle">
+            <text x="190" y="440">01</text>
+            <text x="500" y="280">02</text>
+            <text x="185" y="210">03</text>
+            <text x="815" y="290">04</text>
+            <text x="815" y="610">05</text>
+            <text x="605" y="590">A</text>
+            <text x="500" y="676" font-size="15" font-weight="400">Entrance</text>
+          </g>
+        </svg>
       </div>
     </section>
 
