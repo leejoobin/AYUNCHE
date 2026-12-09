@@ -10,6 +10,16 @@
     html, body { background: #fff; }
     main { width: 100%; }
     main img { display: block; width: 100%; height: auto; }
+    .brandmark { position: relative; }
+    .logo-motion {
+      position: absolute;
+      left: 0;
+      top: calc(808 / 1609 * 100%);
+      width: 100%;
+      height: calc(801 / 1609 * 100%);
+      object-fit: cover;
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -17,7 +27,11 @@
     <img src="images/01-hero.jpg" width="1920" height="1080" alt="à deux — 웨딩 커플 메인 비주얼" />
     <img src="images/02-billboard.jpg" width="1920" height="2400" alt="AYUNCHE — À DEUX WEDDING CARE 빌보드" loading="lazy" />
     <img src="images/03-overview.png" width="1920" height="662" alt="Project Overview" loading="lazy" />
-    <img src="images/04-brandmark.jpg" width="1920" height="1609" alt="Brandmark / Wordmark" loading="lazy" />
+    <div class="brandmark">
+      <img src="images/04-brandmark.jpg" width="1920" height="1609" alt="Brandmark / Wordmark" loading="lazy" />
+      <!-- 로고 모션: 피그마 image 1040 자리 (y 808, 1920 x 801) -->
+      <video class="logo-motion" src="videos/logo-motion.mp4" autoplay muted loop playsinline preload="auto"></video>
+    </div>
     <img src="images/05-design-concept.png" width="1920" height="658" alt="Design Concept" loading="lazy" />
     <img src="images/06-moodboard.jpg" width="1920" height="1920" alt="무드보드" loading="lazy" />
     <img src="images/07-visual-system.png" width="1920" height="658" alt="Visual System / Art Direction" loading="lazy" />
