@@ -30,7 +30,7 @@
     <div class="brandmark">
       <img src="images/04-brandmark.jpg" width="1920" height="1609" alt="Brandmark / Wordmark" loading="lazy" />
       <!-- 로고 모션: 피그마 image 1040 자리 (y 808, 1920 x 801) -->
-      <video class="logo-motion" src="videos/logo-motion.mp4" autoplay muted loop playsinline preload="auto"></video>
+      <video class="logo-motion" src="videos/logo-motion.mp4" muted loop playsinline preload="auto"></video>
     </div>
     <img src="images/05-design-concept.png" width="1920" height="658" alt="Design Concept" loading="lazy" />
     <img src="images/06-moodboard.jpg" width="1920" height="1920" alt="무드보드" loading="lazy" />
@@ -43,5 +43,21 @@
     <img src="images/13-instagram-story.jpg" width="1920" height="1389" alt="Instagram Story" loading="lazy" />
     <img src="images/14-photobooth.jpg" width="1920" height="1536" alt="포토부스" loading="lazy" />
   </main>
+
+  <script>
+    // 로고 모션: 섹션이 화면에 절반 이상 들어오면 처음부터 재생, 벗어나면 정지
+    const logoMotion = document.querySelector(".logo-motion");
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          logoMotion.currentTime = 0;
+          logoMotion.play().catch(() => {});
+        } else {
+          logoMotion.pause();
+        }
+      },
+      { threshold: 0.5 }
+    ).observe(logoMotion);
+  </script>
 </body>
 </html>
