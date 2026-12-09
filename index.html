@@ -55,6 +55,8 @@
     /* 메인 표지: 피그마 위치 그대로 로고 */
     .hero { position: relative; }
     main .hero-logo { position: absolute; left: 3.7635%; top: 3.0795%; width: 9.1918%; height: auto; }
+    /* 팝업스토어 공간 이미지 */
+    .popup-grid { display: grid; grid-template-columns: 1fr 1fr; }
     /* 기획 섹션: 기존 텍스트 섹션과 같은 무드 (Pretendard 16px, 대문자 제목, 가운데 정렬) */
     .info {
       position: relative; width: 100%; container-type: inline-size;
@@ -194,6 +196,16 @@
       <div class="story-track"></div>
     </section>
     <img src="images/15-popup-intro.png" width="1920" height="658" alt="Pop-up Store / Space Experience" loading="lazy" />
+    <!-- 팝업스토어 공간: 첫 장 전체 폭, 나머지 2 x 2 -->
+    <section class="popup">
+      <img class="popup-full" src="images/16-popup-1.jpg" width="1456" height="816" alt="팝업스토어 제품 체험 테이블" loading="lazy" />
+      <div class="popup-grid">
+        <img src="images/16-popup-2.jpg" width="1456" height="816" alt="팝업스토어 스타일링 존" loading="lazy" />
+        <img src="images/16-popup-3.jpg" width="1456" height="816" alt="팝업스토어 상담 존" loading="lazy" />
+        <img src="images/16-popup-4.jpg" width="1456" height="816" alt="팝업스토어 라운지" loading="lazy" />
+        <img src="images/16-popup-5.jpg" width="1456" height="816" alt="팝업스토어 포토 존" loading="lazy" />
+      </div>
+    </section>
 
     <!-- 캠페인 운영 일정 -->
     <section class="info light">
