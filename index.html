@@ -57,7 +57,11 @@
     main .hero-logo { position: absolute; left: 3.7635%; top: 3.0795%; width: 9.1918%; height: auto; }
     /* 모니터 목업: 화면 자리 (736 x 414 기준 x 148, y 44, 440 x 251) */
     .mac { position: relative; }
-    .mac-screen { position: absolute; left: 20.109%; top: 10.628%; width: 59.783%; height: 60.628%; object-fit: cover; object-position: top; background: #F7F5F0; display: block; }
+    .mac-link { position: absolute; left: 20.109%; top: 10.628%; width: 59.783%; height: 60.628%; display: block; cursor: pointer; }
+    .mac-screen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; background: #F7F5F0; display: block; transition: filter .3s; }
+    .mac-hint { position: absolute; right: 2%; bottom: 3%; padding: 0.5em 1em; background: #141414; color: #F7F5F0; font: 500 clamp(10px, 0.9vw, 14px)/1 "IBM Plex Mono", monospace; opacity: 0; transition: opacity .3s; }
+    .mac-link:hover .mac-screen, .mac-link:focus-visible .mac-screen { filter: brightness(0.92); }
+    .mac-link:hover .mac-hint, .mac-link:focus-visible .mac-hint { opacity: 1; }
     /* 팝업스토어 공간 이미지 */
     .popup-grid { display: grid; grid-template-columns: 1fr 1fr; }
     .popup-booth { background: #000; display: flex; justify-content: center; }
@@ -215,7 +219,10 @@
     <!-- 예약 웹 구동 영상: 모니터 목업 화면 위에 영상 -->
     <section class="mac">
       <img src="images/mac-mockup.jpg" width="736" height="414" alt="모니터 목업" loading="lazy" />
-      <video class="mac-screen" src="videos/web-demo.mp4" poster="images/web-demo-poster.jpg" muted loop playsinline preload="metadata" aria-label="À DEUX 예약 웹 구동 영상"></video>
+      <a class="mac-link" href="reserve/index.html" target="_blank" rel="noopener" aria-label="À DEUX 예약 웹 열기 (새 탭)">
+        <video class="mac-screen" src="videos/web-demo.mp4" poster="images/web-demo-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <span class="mac-hint">View Website →</span>
+      </a>
     </section>
     <img src="images/15-popup-intro.png" width="1920" height="658" alt="Pop-up Store / Space Experience" loading="lazy" />
     <!-- 팝업스토어 공간: 첫 장 전체 폭, 나머지 2 x 2 -->

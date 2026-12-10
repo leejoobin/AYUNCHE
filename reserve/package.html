@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À DEUX — Wedding Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@500;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F5F0}
+a{color:#141414;text-decoration:none}a:hover{color:#5E473A}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 100vh; background: #F7F5F0; color: #141414; font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace; font-size: 13px; line-height: 1.5">
+
+  <header style="position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 64px; padding: 0 28px; background: #F7F5F0; border-bottom: 1px solid #D9D5CC">
+    <nav style="display: flex; gap: 24px; flex-wrap: wrap" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="booking.html">Reservation</a>
+      <a href="package.html" style="text-decoration: underline; text-underline-offset: 4px">Packages</a>
+    </nav>
+    <a href="index.html" aria-label="à deux home"><img src="images/wordmark-black.png" alt="à deux" style="height: 26px; display: block"></a>
+    <div style="display: flex; gap: 24px; justify-content: flex-end">
+      <a href="#">Account</a>
+      <span>Bag (<span data-k="bagCount"></span>)</span>
+    </div>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-start; border-bottom: 1px solid #D9D5CC">
+    <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 28px; border-right: 1px solid #D9D5CC">
+      <img id="mainImg" src="images/album-kit.jpg" alt="웨딩 키트 이미지" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #ECE9E2">
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <div id="thumbs" style="display: contents"></div>
+      </div>
+    </div>
+
+    <div style="flex: 1 1 420px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+      <p style="margin: 0; color: #6b665f">Packages / Wedding Kit</p>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 500; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em">Wedding Kit — For the Two</h1>
+        <p style="margin: 0; font-size: 15px">₩ [PRICE]</p>
+      </div>
+      <p style="margin: 0; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; line-height: 1.7">본식까지 이어지는 홈케어를 위한 À DEUX 웨딩 키트. 아윤채 인핸싱 실키 라인과 웨딩 앨범, À DEUX 카드를 한 상자에 담았어요. 팝업 방문 예약과 함께 구매하면 현장에서 바로 받을 수 있어요.</p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-weight: 500">Option</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <div id="options" style="display: contents"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-weight: 500">Receive</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <div id="receive" style="display: contents"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 12px; align-items: stretch">
+        <div style="display: flex; align-items: center; border: 1px solid #141414">
+          <button type="button" id="dec" aria-label="수량 줄이기" style="width: 44px; height: 48px; border: 0; background: transparent; font: inherit; cursor: pointer">−</button>
+          <span style="min-width: 28px; text-align: center"><span data-k="qty"></span></span>
+          <button type="button" id="inc" aria-label="수량 늘리기" style="width: 44px; height: 48px; border: 0; background: transparent; font: inherit; cursor: pointer">+</button>
+        </div>
+        <button type="button" id="add" style="flex: 1; min-height: 48px; border: 0; background: #141414; color: #F7F5F0; font: inherit; cursor: pointer"><span data-k="addLabel"></span></button>
+      </div>
+      <a href="booking.html" style="display: flex; justify-content: space-between; padding: 14px 0; border-top: 1px solid #D9D5CC; border-bottom: 1px solid #D9D5CC"><span>팝업 방문 예약과 함께하기</span><span>→</span></a>
+
+      <div style="display: flex; flex-direction: column">
+        <details open style="border-bottom: 1px solid #D9D5CC; padding: 14px 0">
+          <summary style="display: flex; justify-content: space-between"><span>What's Inside</span><span>+</span></summary>
+          <ul style="margin: 12px 0 0; padding-left: 18px; font-family: 'Noto Sans KR', sans-serif; line-height: 1.8">
+            <li>Enhancing Silky Mask 200ml</li>
+            <li>Enhancing Silky Oil 100ml</li>
+            <li>À DEUX 웨딩 앨범</li>
+            <li>À DEUX 메시지 카드</li>
+          </ul>
+        </details>
+        <details style="border-bottom: 1px solid #D9D5CC; padding: 14px 0">
+          <summary style="display: flex; justify-content: space-between"><span>How to Use — D-90 Routine</span><span>+</span></summary>
+          <p style="margin: 12px 0 0; font-family: 'Noto Sans KR', sans-serif; line-height: 1.8">살롱 상담에서 받은 루틴에 맞춰 마스크와 오일을 사용해 주세요. 본식 전까지 모발 컨디션을 꾸준히 관리하는 것이 목표예요.</p>
+        </details>
+        <details style="border-bottom: 1px solid #D9D5CC; padding: 14px 0">
+          <summary style="display: flex; justify-content: space-between"><span>Shipping &amp; Pick-up</span><span>+</span></summary>
+          <p style="margin: 12px 0 0; font-family: 'Noto Sans KR', sans-serif; line-height: 1.8">[배송 기간과 팝업 현장 수령 안내를 입력하세요]</p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding: 48px 28px 72px">
+    <p style="margin: 0 0 20px; font-weight: 500">You May Also Like</p>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+      <a href="booking.html" style="display: flex; flex-direction: column; gap: 12px">
+        <img src="images/hair-comb.jpg" alt="헤어 케어" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
+        <span style="display: flex; justify-content: space-between; gap: 12px"><span>À DEUX 02<br>D-90 Care Program</span><span>₩ [PRICE]</span></span>
+      </a>
+      <a href="booking.html" style="display: flex; flex-direction: column; gap: 12px">
+        <img src="images/bride.jpg" alt="웨딩 스타일링" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
+        <span style="display: flex; justify-content: space-between; gap: 12px"><span>À DEUX 03<br>Bridal Styling</span><span>₩ [PRICE]</span></span>
+      </a>
+      <a href="booking.html" style="display: flex; flex-direction: column; gap: 12px">
+        <img src="images/couple-stairs.jpg" alt="계단에 앉은 웨딩 커플" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
+        <span style="display: flex; justify-content: space-between; gap: 12px"><span>À DEUX 05<br>Photo Session</span><span>₩ [PRICE]</span></span>
+      </a>
+    </div>
+  </section>
+
+  <footer style="display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 32px 28px; border-top: 1px solid #D9D5CC">
+    <img src="images/monogram-black.png" alt="À DEUX monogram" style="width: 48px; height: auto">
+    <p style="margin: 0; color: #6b665f">© 2026 AYUNCHE — À DEUX</p>
+  </footer>
+</div>
+<script>
+const S={img:0,opt:2,rec:0,qty:1,bag:0,added:false};
+const I=[['images/album-kit.jpg','웨딩 앨범과 키트 박스'],['images/products.jpg','인핸싱 실키 마스크와 오일'],['images/kit-box.jpg','배송 박스와 카드'],['images/popup-1.jpg','팝업스토어 체험 테이블']];
+const pill=o=>o?'border:1px solid #141414;background:#141414;color:#F7F5F0':'border:1px solid #D9D5CC;background:transparent;color:#141414';
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
+function pills(id,labels,key){const c=document.getElementById(id);c.innerHTML='';labels.forEach((l,i)=>{const b=el(`<button type="button" style="min-height:44px;padding:0 18px;font:inherit;cursor:pointer;${pill(S[key]===i)}">${l}</button>`);b.onclick=()=>{S[key]=i;S.added=false;render()};c.appendChild(b)})}
+function render(){
+  document.getElementById('mainImg').src=I[S.img][0];
+  const th=document.getElementById('thumbs');th.innerHTML='';
+  I.forEach((x,i)=>{const b=el(`<button type="button" aria-label="${x[1]}" style="padding:0;background:transparent;cursor:pointer;border:1px solid ${S.img===i?'#141414':'transparent'}"><img src="${x[0]}" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"></button>`);b.onclick=()=>{S.img=i;render()};th.appendChild(b)});
+  pills('options',['For Bride','For Groom','For the Two'],'opt');
+  pills('receive',['Pick up at Pop-up','Delivery'],'rec');
+  const v={qty:S.qty,addLabel:S.added?'Added to Bag ✓':'Add to Bag',bagCount:S.bag};
+  document.querySelectorAll('[data-k]').forEach(e=>{e.textContent=v[e.dataset.k]??''});
+}
+document.getElementById('inc').onclick=()=>{S.qty=Math.min(9,S.qty+1);S.added=false;render()};
+document.getElementById('dec').onclick=()=>{S.qty=Math.max(1,S.qty-1);S.added=false;render()};
+document.getElementById('add').onclick=()=>{S.bag+=S.qty;S.added=true;render()};
+render();
+</script>
+</body>
+</html>

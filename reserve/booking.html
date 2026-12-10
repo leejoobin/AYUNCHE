@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À DEUX — Reservation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@500;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F5F0}
+a{color:#141414;text-decoration:none}a:hover{color:#5E473A}
+input{font:inherit;color:#141414}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 100vh; background: #F7F5F0; color: #141414; font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace; font-size: 13px; line-height: 1.5">
+
+  <header style="position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 64px; padding: 0 28px; background: #F7F5F0; border-bottom: 1px solid #D9D5CC">
+    <nav style="display: flex; gap: 24px; flex-wrap: wrap" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="booking.html" style="text-decoration: underline; text-underline-offset: 4px">Reservation</a>
+      <a href="package.html">Packages</a>
+    </nav>
+    <a href="index.html" aria-label="à deux home"><img src="images/wordmark-black.png" alt="à deux" style="height: 26px; display: block"></a>
+    <div style="display: flex; gap: 24px; justify-content: flex-end">
+      <a href="#">Account</a>
+      <a href="package.html">Bag (0)</a>
+    </div>
+  </header>
+
+  <div style="display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 40px 28px 32px; border-bottom: 1px solid #D9D5CC">
+    <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 500; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em">Reserve a Visit</h1>
+    <p style="margin: 0; max-width: 420px; font-family: 'Noto Sans KR', sans-serif">À DEUX 팝업스토어는 예약제로 운영돼요. 프로그램과 날짜, 시간을 고르고 두 사람의 정보를 남겨 주세요.</p>
+  </div>
+
+  <div id="form-view">
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-start">
+    <div style="flex: 999 1 640px; min-width: 0; border-right: 1px solid #D9D5CC">
+
+      <section style="padding: 32px 28px; border-bottom: 1px solid #D9D5CC">
+        <p style="margin: 0 0 20px; font-weight: 500">01 — Program</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <div id="programs" style="display: contents"></div>
+        </div>
+      </section>
+
+      <section style="padding: 32px 28px; border-bottom: 1px solid #D9D5CC">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 20px">
+          <p style="margin: 0; font-weight: 500">02 — Date</p>
+          <p style="margin: 0">December 2026</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center">
+          <span style="padding: 6px 0; color: #6b665f">Mon</span><span style="padding: 6px 0; color: #6b665f">Tue</span><span style="padding: 6px 0; color: #6b665f">Wed</span><span style="padding: 6px 0; color: #6b665f">Thu</span><span style="padding: 6px 0; color: #6b665f">Fri</span><span style="padding: 6px 0; color: #6b665f">Sat</span><span style="padding: 6px 0; color: #6b665f">Sun</span>
+          <span></span>
+          <div id="days" style="display: contents"></div>
+        </div>
+      </section>
+
+      <section style="padding: 32px 28px; border-bottom: 1px solid #D9D5CC">
+        <p style="margin: 0 0 20px; font-weight: 500">03 — Time</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <div id="times" style="display: contents"></div>
+        </div>
+      </section>
+
+      <section style="padding: 32px 28px 48px">
+        <p style="margin: 0 0 20px; font-weight: 500">04 — The Two of You</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; font-family: 'Noto Sans KR', 'IBM Plex Mono', sans-serif">
+          <label style="display: flex; flex-direction: column; gap: 6px">신부 이름<input type="text" placeholder="Name" style="padding: 10px 0; border: 0; border-bottom: 1px solid #141414; background: transparent"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px">신랑 이름<input type="text" placeholder="Name" style="padding: 10px 0; border: 0; border-bottom: 1px solid #141414; background: transparent"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px">연락처<input type="tel" placeholder="010-0000-0000" style="padding: 10px 0; border: 0; border-bottom: 1px solid #141414; background: transparent"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px">예식일<input type="text" placeholder="YYYY.MM.DD" style="padding: 10px 0; border: 0; border-bottom: 1px solid #141414; background: transparent"></label>
+          <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px">원하는 웨딩 헤어 스타일 / 모발 고민<input type="text" placeholder="예) 로우 번, 잦은 염색으로 인한 손상" style="padding: 10px 0; border: 0; border-bottom: 1px solid #141414; background: transparent"></label>
+        </div>
+      </section>
+    </div>
+
+    <aside style="flex: 1 1 360px; min-width: 0; padding: 32px 28px; display: flex; flex-direction: column; gap: 20px">
+      <img src="images/popup-3.jpg" alt="팝업스토어 상담 존" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
+      <p style="margin: 0; font-weight: 500">Summary</p>
+      <div style="display: flex; flex-direction: column; border-top: 1px solid #D9D5CC">
+        <p style="margin: 0; padding: 12px 0; display: flex; justify-content: space-between; border-bottom: 1px solid #D9D5CC"><span>Program</span><span><span data-k="programName"></span></span></p>
+        <p style="margin: 0; padding: 12px 0; display: flex; justify-content: space-between; border-bottom: 1px solid #D9D5CC"><span>Date</span><span><span data-k="dateLabel"></span></span></p>
+        <p style="margin: 0; padding: 12px 0; display: flex; justify-content: space-between; border-bottom: 1px solid #D9D5CC"><span>Time</span><span><span data-k="timeLabel"></span></span></p>
+        <p style="margin: 0; padding: 12px 0; display: flex; justify-content: space-between; border-bottom: 1px solid #D9D5CC"><span>Guests</span><span>2 (Couple)</span></p>
+        <p style="margin: 0; padding: 12px 0; display: flex; justify-content: space-between; font-weight: 500"><span>Total</span><span>₩ [PRICE]</span></p>
+      </div>
+      <button type="button" id="confirm" style="min-height: 48px; border: 0; background: #141414; color: #F7F5F0; font: inherit; cursor: pointer">Confirm Reservation</button>
+      <p style="margin: 0; color: #6b665f; font-family: 'Noto Sans KR', sans-serif">예약 확정 후 방문 전날 안내 메시지를 보내드려요. 일정 변경은 방문 2일 전까지 가능해요.</p>
+    </aside>
+  </div>
+  </div>
+
+  <div id="done-view" hidden>
+  <div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #D9D5CC">
+    <img src="images/popup-5.jpg" alt="포토존" style="flex: 1 1 560px; min-width: 0; aspect-ratio: 16 / 10; object-fit: cover; display: block">
+    <div style="flex: 1 1 420px; padding: 48px 28px; display: flex; flex-direction: column; gap: 20px; justify-content: center">
+      <img src="images/monogram-black.png" alt="" style="width: 64px; height: auto">
+      <p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 500; font-size: 32px; line-height: 1.15">Your visit is reserved.</p>
+      <p style="margin: 0"><span data-k="programName"></span> — <span data-k="dateLabel"></span>, <span data-k="timeLabel"></span></p>
+      <p style="margin: 0; font-family: 'Noto Sans KR', sans-serif">두 사람의 시작을 함께 준비할게요. 방문 전 웨딩 키트를 미리 만나 보세요.</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap">
+        <a href="package.html" style="padding: 12px 20px; background: #141414; color: #F7F5F0">Shop Packages →</a>
+        <button type="button" id="reset" style="padding: 12px 20px; border: 1px solid #141414; background: transparent; font: inherit; cursor: pointer">Edit Reservation</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+<script>
+const S={program:0,day:18,time:2};
+const P=[['Hair Consultation','모발 진단과 웨딩 스타일 상담'],['D-90 Care Program','본식까지 이어지는 살롱 케어와 홈케어'],['Bridal Styling','드레스와 콘셉트에 맞춘 헤어 스타일링'],['Photo Zone','스타일링 후 두 사람의 포토 세션']];
+const T=['11:00','13:00','14:30','16:00','17:30','19:00'];
+const on='background:#141414;color:#F7F5F0;border:1px solid #141414', off='background:transparent;color:#141414;border:1px solid #D9D5CC';
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
+function render(){
+  const pg=document.getElementById('programs');pg.innerHTML='';
+  P.forEach((p,i)=>{const b=el(`<button type="button" style="box-sizing:border-box;display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px;min-height:44px;font:inherit;cursor:pointer;${S.program===i?on:off}"><span style="display:flex;justify-content:space-between;gap:12px"><span>${p[0]}</span><span>₩ [PRICE]</span></span><span style="font-family:'Noto Sans KR',sans-serif;opacity:.75">${p[1]}</span></button>`);b.onclick=()=>{S.program=i;render()};pg.appendChild(b)});
+  const dy=document.getElementById('days');dy.innerHTML='';
+  for(let n=1;n<=31;n++){const x=n<10||n>27,sel=S.day===n;const b=el(`<button type="button" style="box-sizing:border-box;min-height:44px;font:inherit;border:1px solid ${sel?'#141414':'transparent'};background:${sel?'#141414':'transparent'};color:${sel?'#F7F5F0':x?'#B7B2A8':'#141414'};cursor:${x?'default':'pointer'};${x?'text-decoration:line-through':''}">${n}</button>`);b.disabled=x;b.onclick=()=>{S.day=n;render()};dy.appendChild(b)}
+  const tm=document.getElementById('times');tm.innerHTML='';
+  T.forEach((t,i)=>{const b=el(`<button type="button" style="box-sizing:border-box;min-height:44px;padding:0 20px;font:inherit;cursor:pointer;${S.time===i?on:off}">${t}</button>`);b.onclick=()=>{S.time=i;render()};tm.appendChild(b)});
+  const v={programName:P[S.program][0],dateLabel:'Dec '+S.day+', 2026',timeLabel:T[S.time]};
+  document.querySelectorAll('[data-k]').forEach(e=>{e.textContent=v[e.dataset.k]??''});
+}
+document.getElementById('confirm').onclick=()=>{document.getElementById('form-view').hidden=true;document.getElementById('done-view').hidden=false;scrollTo(0,0)};
+document.getElementById('reset').onclick=()=>{document.getElementById('form-view').hidden=false;document.getElementById('done-view').hidden=true};
+render();
+</script>
+</body>
+</html>
