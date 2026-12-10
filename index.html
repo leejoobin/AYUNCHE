@@ -69,6 +69,8 @@
     .legend li span { width: calc(var(--u) * 24); opacity: 0.6; }
     .legend li.gap { margin-top: calc(var(--u) * 28); }
     .plan { width: calc(var(--u) * 1120); height: auto; color: #fff; overflow: visible; }
+    /* 제품 이미지 반반 */
+    .goods-pair { display: grid; grid-template-columns: 1fr 1fr; }
     /* 마지막 포스터 목업 */
     .poster { background: #000; display: flex; justify-content: center; }
     main .poster img { width: 50%; }
@@ -294,7 +296,10 @@
 
     <!-- 웨딩 앨범 · 웨딩 키트 패키지 -->
     <img src="images/17-goods-1.jpg" width="1920" height="1177" alt="à deux 웨딩 앨범과 웨딩 키트 박스" loading="lazy" />
-    <img src="images/17-goods-products.jpg" width="3840" height="2434" alt="AYUNCHE 인핸싱 실키 마스크와 인핸싱 실키 오일" loading="lazy" />
+    <div class="goods-pair">
+      <img src="images/17-goods-mask.jpg" width="1200" height="1600" alt="AYUNCHE 인핸싱 실키 마스크" loading="lazy" />
+      <img src="images/17-goods-oil.jpg" width="1200" height="1600" alt="AYUNCHE 인핸싱 실키 오일" loading="lazy" />
+    </div>
     <img src="images/17-goods-2.jpg" width="1920" height="1626" alt="AYUNCHE 웨딩 키트 배송 박스와 à deux 카드" loading="lazy" />
 
     <!-- 캠페인 운영 일정 -->
