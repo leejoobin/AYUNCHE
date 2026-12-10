@@ -57,6 +57,8 @@
     main .hero-logo { position: absolute; left: 3.7635%; top: 3.0795%; width: 9.1918%; height: auto; }
     /* 팝업스토어 공간 이미지 */
     .popup-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .popup-booth { background: #000; display: flex; justify-content: center; }
+    main .popup-booth img { width: 50%; }
     /* 팝업 배치도 */
     .plan-wrap { display: flex; align-items: flex-end; gap: calc(var(--u) * 100); margin-top: calc(var(--u) * 90); }
     .legend { list-style: none; text-align: left; width: calc(var(--u) * 300); }
@@ -215,6 +217,7 @@
         <img src="images/16-popup-4.jpg" width="1456" height="816" alt="팝업스토어 라운지" loading="lazy" />
         <img src="images/16-popup-5.jpg" width="1456" height="816" alt="팝업스토어 포토 존" loading="lazy" />
       </div>
+      <div class="popup-booth"><img src="images/16-popup-photobooth.jpg" width="810" height="1220" alt="팝업스토어 포토부스 속 웨딩 커플" loading="lazy" /></div>
     </section>
 
     <!-- 팝업스토어 배치도 -->
@@ -229,6 +232,7 @@
           <li><span>05</span>Lounge</li>
           <li class="gap"><span>A</span>Wedding Kit</li>
           <li><span>B</span>Information</li>
+          <li><span>C</span>Photo Booth</li>
         </ul>
         <svg class="plan" viewBox="0 0 1000 720" role="img" aria-label="À DEUX 팝업스토어 배치도">
           <g fill="none" stroke="currentColor" stroke-linecap="square">
@@ -249,6 +253,8 @@
             <path d="M300 500 H390 M445 500 H500 V550 M500 605 V660" stroke-width="3" />
             <!-- A 웨딩 키트 -->
             <path d="M760 380 H790 M845 380 H900 M760 380 V435 M760 490 V560" stroke-width="3" />
+            <!-- C 포토부스 -->
+            <path d="M600 660 V585 H635 M675 585 H710 V660" stroke-width="3" />
             <!-- 체험 홀 안 진열 단 (선) -->
             <path d="M540 330 H660 M540 330 V400 M660 330 V400 M540 400 H660" stroke-width="1.6" />
           </g>
@@ -260,6 +266,7 @@
               <text x="400" y="590">Lounge</text>
               <text x="830" y="480">Wedding Kit</text>
               <text x="600" y="455">Experience Hall</text>
+              <text x="655" y="568">Photo Booth</text>
               <text x="868" y="295" transform="rotate(-90 868 295)">Entrance</text>
             </g>
             <g font-size="22" font-weight="500">
@@ -270,6 +277,7 @@
               <text x="400" y="625">05</text>
               <text x="830" y="515">A</text>
               <text x="820" y="300">B</text>
+              <text x="655" y="635">C</text>
             </g>
           </g>
         </svg>
