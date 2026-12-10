@@ -55,6 +55,9 @@
     /* 메인 표지: 피그마 위치 그대로 로고 */
     .hero { position: relative; }
     main .hero-logo { position: absolute; left: 3.7635%; top: 3.0795%; width: 9.1918%; height: auto; }
+    /* 모니터 목업: 화면 자리 (736 x 414 기준 x 148, y 44, 440 x 251) */
+    .mac { position: relative; }
+    .mac-screen { position: absolute; left: 20.109%; top: 10.628%; width: 59.783%; height: 60.628%; object-fit: cover; object-position: top; background: #F7F5F0; display: block; }
     /* 팝업스토어 공간 이미지 */
     .popup-grid { display: grid; grid-template-columns: 1fr 1fr; }
     .popup-booth { background: #000; display: flex; justify-content: center; }
@@ -207,6 +210,11 @@
       <p class="story-title">Instagram Story</p>
       <div class="story-track"></div>
     </section>
+    <!-- 예약 웹 구동 영상: 모니터 목업 화면 위에 영상 -->
+    <section class="mac">
+      <img src="images/mac-mockup.jpg" width="736" height="414" alt="모니터 목업" loading="lazy" />
+      <video class="mac-screen" src="videos/web-demo.mp4" poster="images/web-demo-poster.jpg" muted loop playsinline preload="metadata" aria-label="À DEUX 예약 웹 구동 영상"></video>
+    </section>
     <img src="images/15-popup-intro.png" width="1920" height="658" alt="Pop-up Store / Space Experience" loading="lazy" />
     <!-- 팝업스토어 공간: 첫 장 전체 폭, 나머지 2 x 2 -->
     <section class="popup">
@@ -334,6 +342,15 @@
       },
       { threshold: 0.4 }
     ).observe(film);
+
+    // 예약 웹 구동 영상: 보이면 처음부터 재생
+    const macVideo = document.querySelector(".mac-screen");
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) { macVideo.currentTime = 0; macVideo.play().catch(() => {}); } else macVideo.pause();
+      },
+      { threshold: 0.4 }
+    ).observe(macVideo);
 
     // 인스타 스토리 캐러셀: 한 장씩 부드럽게 넘어가며 무한 반복
     // 스토리 영상을 추가하려면 아래 목록에 파일 경로만 넣으면 돼요.
