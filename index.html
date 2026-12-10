@@ -64,6 +64,9 @@
     .legend li span { width: calc(var(--u) * 24); opacity: 0.6; }
     .legend li.gap { margin-top: calc(var(--u) * 28); }
     .plan { width: calc(var(--u) * 1120); height: auto; color: #fff; overflow: visible; }
+    /* 마지막 포스터 목업 */
+    .poster { background: #000; display: flex; justify-content: center; }
+    main .poster img { width: 50%; }
     /* 기획 섹션: 기존 텍스트 섹션과 같은 무드 (Pretendard 16px, 대문자 제목, 가운데 정렬) */
     .info {
       position: relative; width: 100%; container-type: inline-size;
@@ -287,6 +290,11 @@
         <div class="item"><p class="num">03</p><p class="label">Pop-up Store</p><p class="desc">상담, 제품 체험, 스타일링, 포토존으로 이어지는 공간을 운영한다.</p></div>
         <div class="item"><p class="num">04</p><p class="label">After Care</p><p class="desc">본식 이후의 케어 루틴을 제안하고 살롱 재방문으로 연결한다.</p></div>
       </div>
+    </section>
+
+    <!-- 지하철 포스터 목업 (세로 이미지라 검정 배경 가운데) -->
+    <section class="poster">
+      <img src="images/18-subway-poster.jpg" width="1088" height="1445" alt="지하철 역사 AYUNCHE à deux 포스터 목업" loading="lazy" />
     </section>
   </main>
 
